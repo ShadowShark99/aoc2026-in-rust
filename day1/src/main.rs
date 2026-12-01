@@ -1,5 +1,9 @@
 use std::io::{self, Write};
 use std::collections::HashMap;
+// use std::env;
+// use std::fs;
+
+
 
 struct ここ{
     id: i32,
@@ -36,7 +40,9 @@ fn main() -> io::Result<()>{
     }
     vec.sort_by(|a,b| b.freq.cmp(&a.freq));
     let mut product:i32 = 1;
+    let mut product2: i32 =1;
     let mut i = 0;
+    let n = vec.len();
     for item in &vec {
         
         
@@ -44,10 +50,14 @@ fn main() -> io::Result<()>{
         if i < 3{
             product *= item.id;
         }
+        if i >= n - 3{
+            product2 *= item.id;
+        }
         i += 1;
         println!("{}, {}", item.id, item.freq);
     }
     println!{"{product}"};
+    println!{"{product2}"};
 
     Ok(())
 }
