@@ -12,11 +12,12 @@ enum Operator{
 
 
 }
-fn searchDP(ops: &[Operator], mut foundNums: &mut HashSet<i32>, mut x: i32, depth: i32){
-    if depth == 3 {
+fn searchDP(ops: &[Operator], mut x: i32, mut visited: &mut Vec<bool>){
+    if visited[x as usize] {
         return;
     }
-    println!{"depth {depth}, x: {x}"};
+    visited[x as usize] = true;
+    //println!{"depth {depth}, x: {x}"};
     for op in ops{
         match op{
             Operator::Oct=> {
@@ -28,20 +29,30 @@ fn searchDP(ops: &[Operator], mut foundNums: &mut HashSet<i32>, mut x: i32, dept
                     power *= 10;
                     xClone /= 8;
                 }
-                println!("Oct: {x} -> {acc}");
-                foundNums.insert(acc);
-                search(&ops, &mut foundNums, acc, depth + 1);
+                //println!("Oct: {x} -> {acc}");
+                //foundNums.insert(acc);
+                //replace set insertion with boundary check + dp insertion
+                if acc > 9999{
+                    continue;
+                }
+                searchDP(&ops, acc, &mut visited);
             },
             Operator::Bksp=> {
                 let y = x/10;
                 //println!("Bksp: {x} -> {y}");
-                foundNums.insert(y);
-                search(&ops, &mut foundNums, y, depth + 1);
+                //foundNums.insert(y);
+                if y > 9999{
+                    continue;
+                }
+                searchDP(&ops, y, &mut visited);
             },
             Operator::Append(a)=> {
                 let y = x * 10 + a;
-                foundNums.insert(y);
-                search(&ops, &mut foundNums,y, depth + 1);
+                //foundNums.insert(y);
+                if y > 9999{
+                    continue;
+                }
+                searchDP(&ops,y, &mut visited);
 
             },
             Operator::Transform(a,b)=> {
@@ -68,20 +79,29 @@ fn searchDP(ops: &[Operator], mut foundNums: &mut HashSet<i32>, mut x: i32, dept
                     xClone/= 10;
                 }
                 //println!("Transform: {x} -> {acc}");
-                foundNums.insert(acc);
-                search(&ops, &mut foundNums,acc, depth + 1);
+                //foundNums.insert(acc);
+                if acc > 9999{
+                    continue;
+                }
+                searchDP(&ops,acc, &mut visited);
 
 
             },
             Operator::Multiply(a)=> {
                 let y = x * a;
-                foundNums.insert(y);
-                search(&ops, &mut foundNums,y, depth + 1);
+                //foundNums.insert(y);
+                if y > 9999{
+                    continue;
+                }
+                searchDP(&ops,y, &mut visited);
             },
             Operator::Divide(a)=> {
                 let y = x / a;
-                foundNums.insert(y);
-                search(&ops, &mut foundNums,y, depth + 1);
+                //foundNums.insert(y);
+                if y > 9999{
+                    continue;
+                }
+                searchDP(&ops,y, &mut visited);
             },
         }
     }
@@ -213,6 +233,17 @@ fn main() -> io::Result<()> {
     for num in &foundNums{
         sum += num;
     }
-    println!("{sum}");
+    println!("Part1: {sum}");
+
+    //part 2 dp save state instead of depth
+    let mut v = vec![false; 10000]; //visited
+    searchDP(&ops, 0, &mut v);
+    let mut sum2 = 0;
+    for i in 0..10000{
+        if v[i as usize]{
+            sum2 += i;
+        }
+    }
+    println!("{sum2}");
     Ok(())
 }
