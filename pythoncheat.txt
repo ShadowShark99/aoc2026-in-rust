@@ -1,0 +1,14 @@
+Arr = []
+Arr = [[]]
+arr.append(val)
+arr.insert(0,0)
+
+rows, cols = 5, 4
+
+# Initialize with zeros
+dp = [[0] * cols for _ in range(rows)]
+
+# Initialize with infinity
+dp = [[float('inf')] * cols for _ in range(rows)]
+
+input_var = sys.stdin.read()

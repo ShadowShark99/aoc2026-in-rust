@@ -1,0 +1,34 @@
+let mut v = vec![0; n];              // Size n initialized to 0
+let mut grid = vec![vec![0; m]; n];  // n x m 2D grid
+v.push(x); v.pop();
+v.sort_unstable();                   // Faster than v.sort()
+v.sort_unstable_by(|a, b| b.cmp(a)); // Descending
+v.dedup();                           // Remove consecutive duplicates (sort first)
+
+
+use std::collections::VecDeque;
+let mut q = VecDeque::new();
+q.push_back(x);
+q.push_front(y);
+let front = q.pop_front();
+
+
+use std::collections::BinaryHeap;
+use std::cmp::Reverse;
+
+let mut max_heap = BinaryHeap::new();
+max_heap.push(10);
+
+let mut min_heap = BinaryHeap::new();
+min_heap.push(Reverse(10)); // Wrap in Reverse for Min-Heap
+if let Some(Reverse(val)) = min_heap.pop() { /* ... */ }
+
+use std::collections::{HashMap, HashSet};
+let mut map = HashMap::new();
+*map.entry(key).or_insert(0) += 1; // Frequency counter
+
+use std::collections::BTreeSet;
+let mut set = BTreeSet::new();
+set.insert(5);
+let next_ge = set.range(3..).next(); // Lower bound (>= 3)
+let prev_lt = set.range(..3).next_back(); // Strictly less than 3
