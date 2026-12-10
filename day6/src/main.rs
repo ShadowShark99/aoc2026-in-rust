@@ -130,5 +130,55 @@ fn main() ->  Result<(), Box<dyn std::error::Error>> { //Result<(), std::num::Pa
     }
     let ans = idhash_rev.get(&maxNode).copied().expect("max node is real");
     println!("{ans}");
+
+    //part 2- use bellman ford's algorithm to calc min between all node pairs.
+
+    //find distance from the 3 points to eachcorner to calc relative coordiantes
+    //wait literally just run bellman for id 2026
+    let mut df2026 = vec![0; vertices]; //distance from outside
+    let start:usize = 2026;
+    bfs(idhash.get(&start).copied().expect("2026 goon)"), &adj, &mut df2026, vertices);
+    let mut df1 = vec![0; vertices];
+    let goon1 = 1;
+    bfs(idhash.get(&goon1).copied().expect("2026 goon)"), &adj, &mut df1, vertices);
+    let goon2 = 2;
+    let goon3 = 3;
+    println!("{}", df2026[idhash.get(&goon1).copied().expect("1 goon")]);
+    println!("{}", df2026[idhash.get(&goon2).copied().expect("1 goon")]);
+    println!("{}", df2026[idhash.get(&goon3).copied().expect("1 goon")]);
+    println!("from point 1: {}", df1[idhash.get(&goon2).copied().expect("1 goon")]);
+    println!("from point 1: {}", df1[idhash.get(&goon3).copied().expect("1 goon")]);
+    let mut corner = 1;
+    for node in 0..vertices{
+        
+        //distance from outside
+        if adj[node].len() == 2{ //outside node
+            let mut dfcorner = vec![0; vertices]; 
+            println!("corner: {corner}");
+            corner += 1;
+            println!("2026: {}", df2026[node]);
+            //println!("1: {}", df1[idhash.get(&node).copied().expect("1 goon")]);
+            //corner calc
+            bfs(node, &adj, &mut dfcorner, vertices);
+            println!("point 1: {}", dfcorner[idhash.get(&goon1).copied().expect("1 goon")]);
+            println!("point 2: {}", dfcorner[idhash.get(&goon2).copied().expect("1 goon")]);
+            println!("point 3: {}", dfcorner[idhash.get(&goon3).copied().expect("1 goon")]);
+
+        }
+    }
+
+
+    // find 2 corners to use as distance points
+    // let mut corners: Vec<Vec<usize>> = Vec::new();
+    // for node in 0..vertices{
+    //     if adj[node].len() == 2{ //outside node
+    //         corners.push(node); // push back the node at a corner
+    //         //return dfo[n];
+    //     }
+    // }
+    // let mut dfcorner1 = vec![0; vertices];
+    // bfs)
+
+
     Ok(())
 }
